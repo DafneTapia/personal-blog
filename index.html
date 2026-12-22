@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dafne Tapia | Data Scientist & Software Developer</title>
+  <meta name="description" content="CV, portfolio, and technical blog of Dafne Tapia — Data Scientist & Software Developer, MSc Big Data & AI student in Montpellier, France.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body data-title-key="meta.homeTitle" class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen antialiased flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-center gap-4">
+      <a href="#hero" class="flex items-center gap-2.5 group font-bold text-xl tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-700 to-sky-500 flex items-center justify-center text-white text-sm font-black shadow-md shadow-brand-600/30 group-hover:scale-105 transition-transform">
+          DT
+        </span>
+        <span class="font-extrabold tracking-tight">Dafne T<span class="text-brand-600 dark:text-brand-400">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-5 whitespace-nowrap text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#sobre-mi" data-i18n="nav.about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+        <a href="#logros" data-i18n="nav.achievements" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills & Milestones</a>
+        <a href="#trayectoria" data-i18n="nav.experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
+        <a href="#educacion" data-i18n="nav.education" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Education</a>
+        <a href="#proyectos" data-i18n="nav.projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+        <a href="#hobbies" data-i18n="nav.hobbies" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Hobbies</a>
+        <a href="#blog" data-i18n="nav.blog" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Blog</a>
+        <a href="#contacto" data-i18n="nav.contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Actions: EN/FR Toggle, Theme Toggle, CTA -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-xs font-bold" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-lg transition-all">EN</button>
+          <button type="button" data-lang-btn="fr" class="px-2.5 py-1 rounded-lg transition-all">FR</button>
+        </div>
+
+        <button id="theme-toggle" aria-label="Toggle dark/light mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-50 shadow-sm transition-all">
+          <span data-i18n="nav.cta">Let's Talk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#sobre-mi" data-i18n="nav.about" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">About</a>
+      <a href="#logros" data-i18n="nav.achievements" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Skills & Milestones</a>
+      <a href="#trayectoria" data-i18n="nav.experience" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Experience</a>
+      <a href="#educacion" data-i18n="nav.education" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Education</a>
+      <a href="#proyectos" data-i18n="nav.projects" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Projects</a>
+      <a href="#hobbies" data-i18n="nav.hobbies" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Hobbies</a>
+      <a href="#blog" data-i18n="nav.blog" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Blog</a>
+      <a href="#contacto" data-i18n="nav.contact" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden pt-14 pb-20 md:pt-24 md:pb-28">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[34rem] h-[34rem] bg-brand-500/15 dark:bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+        <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+
+          <div class="flex-1 text-center lg:text-left">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/80 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-6 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-400 animate-pulse"></span>
+              <span data-i18n="hero.badge">Open to Software Engineer Internships • Montpellier, France</span>
+            </div>
+
+            <h1 data-i18n-html="hero.title" class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.14]">
+              Building reliable software & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-sky-500 dark:from-brand-400 dark:via-sky-300 dark:to-cyan-300">data-driven systems.</span>
+            </h1>
+
+            <p data-i18n-html="hero.subtitle" class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              MSc student in <strong>Big Data & Artificial Intelligence</strong> at Montpellier Business School with hands-on production experience in <strong>PHP, Vue.js, MySQL, and Python</strong>. Combining software engineering rigor with analytical training to turn business requirements into scalable solutions.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <a href="#proyectos" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center gap-2 hover:-translate-y-0.5">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span data-i18n="hero.ctaProjects">View my projects</span>
+              </a>
+              <a href="#trayectoria" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-2 hover:-translate-y-0.5 shadow-sm">
+                <i data-lucide="briefcase" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                <span data-i18n="hero.ctaExperience">Experience & CV</span>
+              </a>
+            </div>
+
+            <!-- Mini stats -->
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p data-i18n="hero.stat1Value" class="text-2xl font-bold text-slate-900 dark:text-white">2+ yrs</p>
+                <p data-i18n="hero.stat1Label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Full-Stack Experience</p>
+              </div>
+              <div>
+                <p data-i18n="hero.stat2Value" class="text-2xl font-bold text-slate-900 dark:text-white">9.3 / 10</p>
+                <p data-i18n="hero.stat2Label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Engineering GPA</p>
+              </div>
+              <div>
+                <p data-i18n="hero.stat3Value" class="text-2xl font-bold text-slate-900 dark:text-white">3 Langs</p>
+                <p data-i18n="hero.stat3Label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ES • EN (95%) • FR (60%)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Profile Photo Card -->
+          <div class="w-full max-w-sm lg:max-w-md">
+            <div class="relative mx-auto">
+              <div class="absolute inset-0 bg-gradient-to-tr from-brand-600 to-sky-400 rounded-3xl blur-2xl opacity-25 -rotate-3 scale-95"></div>
+
+              <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 shadow-inner">
+                  <img src="./assets/img/profile.jpg" alt="Dafne Tapia" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+
+                  <div class="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl backdrop-blur-md bg-slate-950/80 border border-white/10 text-white text-xs flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-white text-sm">Dafne Itzel Tapia<br>Ponce de León</p>
+                      <p data-i18n="hero.cardRole" class="text-sky-200 text-[11px]">Data Scientist & Software Dev</p>
+                    </div>
+                    <span data-i18n="hero.cardStatus" class="px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
+                      Internship Ready
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Fast tags -->
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1.5">
+                    <i data-lucide="code-2" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i> PHP & Vue.js
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1.5">
+                    <i data-lucide="code" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i> Python & Pandas
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1.5">
+                    <i data-lucide="database" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i> MySQL
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="sobre-mi" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="max-w-3xl">
+          <p data-i18n="about.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">About Me</p>
+          <h2 data-i18n="about.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Full-Stack Software Engineer building reliable web & data solutions
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          <div class="lg:col-span-2 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+            <p data-i18n-html="about.p1">
+              I am a <strong>Software Developer & Data Scientist</strong> with over two years of production experience building full-stack web applications. At <strong>Blackcore</strong> (2025–2026), I worked on a multi-country real-estate appraisal platform serving global banks including <strong>BBVA, Santander, Abanca, and Caixa</strong>, and previously at <strong>Tres Factorial</strong> (2023–2024) I built custom, accessible applications with <strong>Laravel, Vue.js, Ionic, and MySQL</strong>.
+            </p>
+            <p data-i18n-html="about.p2">
+              My technical background combines formal <strong>Software Development</strong> studies at <strong>UVEG</strong> (GPA: 9.2) and the <strong>Tecnolochicas</strong> tech program with a strong analytical foundation from my <strong>Biomedical Engineering</strong> degree at <strong>La Salle Bajío University</strong> (GPA: 9.3)—giving me a structured approach to logic, systems thinking, and problem-solving.
+            </p>
+            <p data-i18n-html="about.p3">
+              Currently based in <strong>Montpellier, France</strong> pursuing my <strong>MSc in Big Data & Artificial Intelligence</strong> at Montpellier Business School (2026–2027), I am expanding my stack with <strong>Python, PySpark, Spark SQL, and Databricks</strong>—and seeking a <strong>Software Engineer internship</strong> where I can contribute to high-traffic products and learn from experienced engineers.
+            </p>
+
+            <div class="pt-4 flex flex-wrap gap-4 text-sm font-semibold">
+              <span class="text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span data-i18n="about.location">Montpellier, France (Originally from Mexico)</span>
+              </span>
+              <span class="text-slate-400">•</span>
+              <a href="#logros" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-1">
+                <span data-i18n="about.linkMilestones">Explore skills & milestones</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlight Box -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 data-i18n="about.boxTitle" class="font-bold text-lg text-slate-900 dark:text-white mb-2">Engineering Mindset</h3>
+              <p data-i18n="about.boxQuote" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                "I combine software development craft with analytical training—focusing on code quality, testing, performance, and translating real business needs into dependable technical solutions."
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="about.labelMsc" class="text-slate-500">Current MSc</span>
+                <span data-i18n="about.valueMsc" class="font-semibold text-slate-800 dark:text-slate-200 text-right">Big Data & AI • MBS (2026–2027)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="about.labelGoal" class="text-slate-500">Looking For</span>
+                <span data-i18n="about.valueGoal" class="font-semibold text-brand-600 dark:text-brand-400 text-right">Software Engineer Internship</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- SKILLS, CERTIFICATIONS & MILESTONES (BENTO GRID) -->
+    <section id="logros" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p data-i18n="bento.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Skills & Milestones</p>
+            <h2 data-i18n="bento.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Technical stack, certifications & highlights
+            </h2>
+          </div>
+          <p data-i18n="bento.subtitle" class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">
+            Full-stack production engineering paired with modern Big Data tools and continuous learning.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Bento 1: Core Stack (2 columns) -->
+          <div class="md:col-span-2 bg-gradient-to-br from-[#0c2d57] via-[#1d4ed8] to-[#0284c7] text-white p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-[290px] shadow-xl shadow-brand-900/25">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between">
+              <span data-i18n="bento.c1Badge" class="px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold uppercase tracking-wider">
+                Core Engineering Stack
+              </span>
+              <i data-lucide="cpu" class="w-7 h-7 text-sky-200"></i>
+            </div>
+
+            <div class="my-6">
+              <h3 data-i18n="bento.c1Title" class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+                Full-Stack Web & Data Engineering
+              </h3>
+              <p data-i18n="bento.c1Desc" class="mt-2 text-slate-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Experienced across the full development lifecycle—from UI/UX accessibility and REST APIs to relational databases, testing, and distributed data pipelines.
+              </p>
+
+              <div class="mt-5 space-y-2.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span data-i18n="bento.c1DevLabel" class="font-bold text-sky-200 mr-1">Development:</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Docker</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">PHP</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Vue.js</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">HTML</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">CSS</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Laravel</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">CodeIgniter</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">JavaScript</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">MySQL</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">REST APIs</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Git</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Postman</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Ionic</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span data-i18n="bento.c1DataLabel" class="font-bold text-sky-200 mr-1">Data & Testing:</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Python</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">SQL</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Pandas</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">MongoDB</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Databricks</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">PySpark</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">Spark SQL</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/15 font-mono">pytest</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs text-sky-100 pt-3 border-t border-white/15">
+              <span data-i18n="bento.c1MethodLabel" class="font-semibold">Methods & Soft Skills:</span>
+              <span data-i18n="bento.c1MethodVal">Scrum, Teamwork, Analytical Thinking, Logic-Based Development, Bug Fixing</span>
+            </div>
+          </div>
+
+          <!-- Bento 2: Cyber Guru Certification -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/50 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <h3 data-i18n="bento.c2Title" class="font-bold text-lg text-slate-900 dark:text-white">Cybersecurity Awareness L1 - Cyber Guru</h3>
+              <p data-i18n="bento.c2Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Completed a corporate training program on cybersecurity awareness and safe digital practices (Nov 2025).
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-brand-600 dark:text-brand-400 flex items-center justify-between">
+              <span data-i18n="bento.c2Footer">Cybersecurity Certified</span>
+              <span>15/11/2025</span>
+            </div>
+          </div>
+
+          <!-- Bento 3: Academic Excellence -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/50 transition-all shadow-sm">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              </div>
+              <h3 data-i18n="bento.c3Title" class="font-bold text-lg text-slate-900 dark:text-white">Academic Excellence</h3>
+              <p data-i18n="bento.c3Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                9.3/10 GPA in Biomedical Engineering (La Salle Bajío) and 9.2/10 GPA in Software Development (UVEG), now pursuing MSc Big Data & AI.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 flex items-center justify-between">
+              <span data-i18n="bento.c3Footer">2 Degrees + MSc</span>
+              <span class="text-brand-600 dark:text-brand-400 font-bold">9.3 & 9.2 GPA</span>
+            </div>
+          </div>
+
+          <!-- Bento 4: Languages & International Mindset (2 columns) -->
+          <div class="md:col-span-2 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-500/50 transition-all shadow-sm">
+            <div class="max-w-xl">
+              <div class="flex items-center gap-2">
+                <span data-i18n="bento.c4Badge" class="px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold border border-brand-200 dark:border-brand-800">
+                  Global Impact & Languages
+                </span>
+                <span class="text-xs text-slate-400">• MX • US • FR</span>
+              </div>
+              <h3 data-i18n="bento.c4Title" class="font-bold text-xl text-slate-900 dark:text-white mt-3">
+                Multilingual & International Mindset
+              </h3>
+              <p data-i18n="bento.c4Desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Delivered banking features across Mexico, Portugal, and Spain; volunteered at Horizon Summer Camp for people with disabilities in Hudson, Illinois; currently studying in France.
+              </p>
+            </div>
+            <div class="shrink-0 flex flex-wrap md:flex-col gap-2">
+              <span data-i18n="bento.c4Lang1" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/60 dark:border-slate-700 text-center">Spanish (Native)</span>
+              <span data-i18n="bento.c4Lang2" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-semibold border border-brand-200/60 dark:border-brand-800 text-center">English (95%)</span>
+              <span data-i18n="bento.c4Lang3" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-semibold border border-sky-200/60 dark:border-sky-800 text-center">French (60%)</span>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE (TIMELINE) -->
+    <section id="trayectoria" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="max-w-3xl mb-14">
+          <p data-i18n="exp.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Career Path</p>
+          <h2 data-i18n="exp.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Work experience
+          </h2>
+          <p data-i18n="exp.subtitle" class="mt-3 text-slate-600 dark:text-slate-400 text-sm">
+            Building production full-stack applications and collaborating across international banking workflows.
+          </p>
+        </div>
+
+        <div class="space-y-10 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:-translate-x-1/2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+
+          <!-- Experience 1: Blackcore -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+            <div class="w-full md:w-1/2 pl-12 md:pl-0 md:text-right md:pr-10">
+              <span data-i18n="exp.1.date" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold mb-2 border border-brand-200 dark:border-brand-900">
+                Mar 2025 – Aug 2026
+              </span>
+              <h3 data-i18n="exp.1.company" class="text-xl font-bold text-slate-900 dark:text-white">Blackcore</h3>
+              <p data-i18n="exp.1.role" class="text-sm font-semibold text-brand-600 dark:text-brand-400">Software Development</p>
+              <p data-i18n="exp.1.desc" class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Built, enhanced, and supported a PHP-based full-stack web system for real-estate appraisal workflows used by global banks across multiple countries (Mexico: BBVA, Santander; Portugal: Abanca; Spain: Caixa, among others). Translated business requirements into features, rules, and new modules across the full lifecycle.
+              </p>
+            </div>
+
+            <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white dark:ring-slate-950 z-10">
+              <i data-lucide="building-2" class="w-4 h-4 text-sky-100"></i>
+            </div>
+
+            <div class="w-full md:w-1/2 pl-12 md:pl-10">
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">PHP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">OOP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">MVC</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">CodeIgniter</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Vue.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">JavaScript / HTML / CSS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Git</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2: Tres Factorial -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+            <div class="w-full md:w-1/2 pl-12 md:pl-0 md:text-right md:pr-10 order-2 md:order-1">
+              <div class="flex flex-wrap md:justify-end gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">PHP / Laravel</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Vue.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Ionic</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">JavaScript / HTML / CSS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Git</span>
+              </div>
+            </div>
+
+            <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white dark:ring-slate-950 z-10">
+              <i data-lucide="code" class="w-4 h-4 text-sky-300"></i>
+            </div>
+
+            <div class="w-full md:w-1/2 pl-12 md:pl-10 order-1 md:order-2">
+              <span data-i18n="exp.2.date" class="inline-block px-3 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold mb-2">
+                2023 – 2024
+              </span>
+              <h3 data-i18n="exp.2.company" class="text-xl font-bold text-slate-900 dark:text-white">Tres Factorial</h3>
+              <p data-i18n="exp.2.role" class="text-sm font-semibold text-brand-600 dark:text-brand-400">Web Development (Full-Stack Developer)</p>
+              <p data-i18n="exp.2.desc" class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Created custom web and mobile applications tailored to client needs. Designed functional, responsive, accessible interfaces with Vue.js and Ionic while optimizing Laravel backends, MySQL database performance, and end-to-end testing in multidisciplinary teams.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Letter of Recommendation -->
+        <div class="mt-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p data-i18n="rec.eyebrow" class="text-[11px] uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Letter of Recommendation</p>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Andrea Medina Hernández</h3>
+                <p data-i18n="rec.role" class="text-xs text-slate-500 dark:text-slate-400">Sax International Lead • Blackcore (SAXI Team)</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold self-start sm:self-center">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
+              <span>29/08/2026</span>
+            </span>
+          </div>
+
+          <blockquote data-i18n-html="rec.quote" class="mt-5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed italic border-l-4 border-brand-600 dark:border-brand-400 pl-4">
+            "I particularly recommend Dafne for her <strong>responsibility, adaptability, problem-solving skills, willingness to learn, and collaborative approach</strong>. I am confident that these qualities, along with her technical background, will allow her to succeed in future professional challenges and make a positive contribution to any organization."
+          </blockquote>
+
+          <details class="mt-5 group">
+            <summary class="cursor-pointer list-none inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline select-none">
+              <span data-i18n="rec.toggle">Read full recommendation letter</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+            </summary>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p data-i18n="rec.salutation" class="font-medium text-slate-800 dark:text-slate-200">To Whom It May Concern,</p>
+              <p data-i18n-html="rec.p1">
+                I am pleased to recommend <strong>Dafne Itzel Tapia Ponce de León</strong>, who was part of the <strong>SAXI (SAX International)</strong> team at <strong>Blackcore</strong> from March 2025 to August 2026.
+              </p>
+              <p data-i18n="rec.p2">
+                During her time with the company, Dafne consistently demonstrated a high level of responsibility, commitment, and professionalism. She is a quick learner who approaches new challenges with a positive attitude and a strong willingness to improve. Her ability to adapt to different situations and find effective solutions made her a reliable and valuable member of the team.
+              </p>
+              <p data-i18n="rec.p3">
+                Dafne also stood out for her collaborative nature and her ability to build positive relationships with both colleagues and clients. She was always willing to contribute, support her teammates, and take on new challenges. She approached her work with dedication and attention to detail, while maintaining a professional and respectful attitude.
+              </p>
+              <p data-i18n="rec.p4">
+                I highly recommend Dafne for future professional opportunities and am confident that she would be a valuable addition to any team. Please feel free to contact me should you require any additional information.
+              </p>
+              <div class="pt-3 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Andrea Medina Hernández</span>
+                <span>•</span>
+                <a href="mailto:andrea.medina@blackcore.com.mx" class="hover:text-brand-600 dark:hover:text-brand-400 underline">andrea.medina@blackcore.com.mx</a>
+                <span>•</span>
+                <span>+52 4471164335</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXTRACURRICULARS -->
+    <section id="educacion" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-12">
+          <p data-i18n="edu.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Academic Background</p>
+          <h2 data-i18n="edu.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Education & extracurriculars
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Edu 1: MBS -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="edu.1.date" class="px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">2026 – 2027</span>
+              <i data-lucide="brain-circuit" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+            </div>
+            <h3 data-i18n="edu.1.degree" class="font-bold text-lg text-slate-900 dark:text-white">MSc Big Data & Artificial Intelligence</h3>
+            <p data-i18n="edu.1.school" class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-0.5">Montpellier Business School</p>
+            <p data-i18n="edu.1.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Graduate specialization in big data architectures, machine learning, and AI applications in Montpellier, France.
+            </p>
+          </div>
+
+          <!-- Edu 2: UVEG -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="edu.2.date" class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-bold">In Progress • GPA 9.2</span>
+              <i data-lucide="laptop" class="w-5 h-5 text-sky-600 dark:text-sky-400"></i>
+            </div>
+            <h3 data-i18n="edu.2.degree" class="font-bold text-lg text-slate-900 dark:text-white">Software Development</h3>
+            <p data-i18n="edu.2.school" class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-0.5">Universidad Virtual del Estado de Guanajuato (UVEG)</p>
+            <p data-i18n="edu.2.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Formal software engineering curriculum strengthening architecture, algorithms, databases, and software quality.
+            </p>
+          </div>
+
+          <!-- Edu 3: La Salle Bajío -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="edu.3.date" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">GPA 9.3</span>
+              <i data-lucide="activity" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+            </div>
+            <h3 data-i18n="edu.3.degree" class="font-bold text-lg text-slate-900 dark:text-white">Biomedical Engineering</h3>
+            <p data-i18n="edu.3.school" class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-0.5">La Salle Bajío University</p>
+            <p data-i18n="edu.3.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Graduated with a 9.3 overall GPA and participated in multiple multidisciplinary engineering projects.
+            </p>
+          </div>
+
+          <!-- Edu 4: Tecnolochicas & Horizon Summer Camp -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="edu.4.tag" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Program & Volunteering</span>
+              <i data-lucide="heart-handshake" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+            </div>
+            <h3 data-i18n="edu.4.title" class="font-bold text-lg text-slate-900 dark:text-white">Tecnolochicas & Horizon Summer Camp</h3>
+            <p data-i18n-html="edu.4.desc1" class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <strong>Tecnolochicas:</strong> Intensive extracurricular program covering HTML, CSS, GitHub, JavaScript, and tech career employability skills.
+            </p>
+            <p data-i18n-html="edu.4.desc2" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <strong>Horizon Summer Camp:</strong> Volunteer supporting individuals with disabilities in Hudson, Illinois, USA.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="proyectos" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p data-i18n="proj.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Portfolio</p>
+            <h2 data-i18n="proj.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Featured projects & production work
+            </h2>
+          </div>
+          <p data-i18n="proj.subtitle" class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">
+            Personal data engineering pipelines and real-world full-stack systems built in production.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Project 1: Tres Factorial -->
+          <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl">
+            <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Custom Full-Stack Web and Ionic Apps" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+              <span data-i18n="proj.3.tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold tracking-wide">
+                Client Solutions
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span data-i18n="proj.3.meta" class="text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold">Web & Mobile</span>
+                <h3 data-i18n="proj.3.title" class="font-bold text-xl text-slate-900 dark:text-white mt-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Custom Full-Stack Web & Ionic Apps
+                </h3>
+                <p data-i18n="proj.3.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                  Responsive, accessible custom websites and hybrid apps built at Tres Factorial—focusing on clean UI/UX, MySQL query optimization, and thorough QA testing.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Laravel</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Vue.js</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Ionic</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">MySQL</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold">
+                <span data-i18n="proj.3.status" class="text-slate-500">Tres Factorial (2023–2024)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Blackcore -->
+          <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl">
+            <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Global Bank Appraisal Platform" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+              <span data-i18n="proj.2.tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold tracking-wide">
+                Production • Multi-Country
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span data-i18n="proj.2.meta" class="text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold">FinTech / Real Estate</span>
+                <h3 data-i18n="proj.2.title" class="font-bold text-xl text-slate-900 dark:text-white mt-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Global Bank Appraisal Platform
+                </h3>
+                <p data-i18n="proj.2.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                  Full-stack real-estate appraisal workflow system at Blackcore supporting bank-specific rules and modules for BBVA, Santander (MX), Abanca (PT), and Caixa (ES).
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">PHP</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">CodeIgniter</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Vue.js</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">MySQL</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold">
+                <span data-i18n="proj.2.status" class="text-slate-500">Blackcore (2025–2026)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: SupplierPulse -->
+          <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl">
+            <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="SupplierPulse Data Pipeline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+              <span data-i18n="proj.1.tag" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-600 text-white text-[10px] font-bold tracking-wide shadow-md">
+                Personal Project • In Progress
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span data-i18n="proj.1.meta" class="text-xs font-mono text-brand-600 dark:text-brand-400 font-semibold">Data Engineering</span>
+                <h3 data-i18n="proj.1.title" class="font-bold text-xl text-slate-900 dark:text-white mt-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  SupplierPulse — Data Quality Pipeline
+                </h3>
+                <p data-i18n="proj.1.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                  Supplier & purchasing data pipeline built on synthetic data with injected quality issues (missing values, duplicates, invalid dates, orphan keys). Data generator & bronze layer completed; currently developing silver and gold layers, with data quality checks, unit tests and a dashboard as next steps.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Python</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">PySpark</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Spark SQL</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Databricks</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">pytest</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold">
+                <span data-i18n="proj.1.status" class="text-slate-500">In Progress</span>
+                <a href="https://github.com/DafneTapia/supplierpulse" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                  <span data-i18n="common.viewCode">View on GitHub</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="max-w-3xl mb-12">
+          <p data-i18n="hobbies.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Beyond the Code</p>
+          <h2 data-i18n="hobbies.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+            Hobbies & personal passions
+          </h2>
+          <p data-i18n="hobbies.subtitle" class="mt-3 text-slate-600 dark:text-slate-400 text-sm">
+            A few things I genuinely enjoy doing in my free time.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Hobby 1: Playing the Piano -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/40 transition-all shadow-sm group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="music" class="w-6 h-6"></i>
+              </div>
+              <h3 data-i18n="hobbies.1.title" class="font-bold text-lg text-slate-900 dark:text-white">Playing the Piano</h3>
+              <p data-i18n="hobbies.1.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                I love sitting down at the piano to unwind, learn new pieces, and take a real break from screens.
+              </p>
+            </div>
+            <p data-i18n="hobbies.1.tag" class="mt-6 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Music 🎹</p>
+          </div>
+
+          <!-- Hobby 2: Figure Skating -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/40 transition-all shadow-sm group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="snowflake" class="w-6 h-6"></i>
+              </div>
+              <h3 data-i18n="hobbies.2.title" class="font-bold text-lg text-slate-900 dark:text-white">Figure Skating</h3>
+              <p data-i18n="hobbies.2.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                One of my favorite ways to stay active—I enjoy combining music, movement, and working little by little on new elements on the ice.
+              </p>
+            </div>
+            <p data-i18n="hobbies.2.tag" class="mt-6 text-xs font-semibold text-sky-600 dark:text-sky-400">On the ice ⛸️</p>
+          </div>
+
+          <!-- Hobby 3: Traveling -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/40 transition-all shadow-sm group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="plane" class="w-6 h-6"></i>
+              </div>
+              <h3 data-i18n="hobbies.3.title" class="font-bold text-lg text-slate-900 dark:text-white">Traveling</h3>
+              <p data-i18n="hobbies.3.desc" class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Getting to know new places, trying local food, and adapting to different cities—like moving from Mexico to Montpellier for my master's.
+              </p>
+            </div>
+            <p data-i18n="hobbies.3.tag" class="mt-6 text-xs font-semibold text-brand-600 dark:text-brand-400">New places ✈️</p>
+          </div>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- BLOG / ARTICLES -->
+    <section id="blog" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p data-i18n="blogHome.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400">Writing & Notes</p>
+            <h2 data-i18n="blogHome.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Articles & learning notes
+            </h2>
+          </div>
+          <a href="./blog.html" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+            <span data-i18n="blogHome.all">View all articles</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Post 1 -->
+          <article class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/50 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span data-i18n="blogHome.p3.cat" class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold border border-brand-200/50 dark:border-brand-800">Web Engineering</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> <span data-i18n="blogHome.p3.time">5 min</span></span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                <a href="./multi-country-workflows.html" data-i18n="blogHome.p3.title">Handling Multi-Country Banking Rules in Full-Stack Web Apps</a>
+              </h3>
+              <p data-i18n="blogHome.p3.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                Lessons from maintaining appraisal workflows across Mexico, Portugal, and Spain with PHP, CodeIgniter, Vue.js, and MySQL.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span data-i18n="blogHome.p3.foot" class="text-xs font-medium text-slate-400">PHP & Vue.js</span>
+              <a href="./multi-country-workflows.html" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                <span data-i18n="common.readMore">Read article</span> <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/50 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span data-i18n="blogHome.p2.cat" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">Career Journey</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> <span data-i18n="blogHome.p2.time">4 min</span></span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                <a href="./biomedical-to-ai.html" data-i18n="blogHome.p2.title">Engineering Rigor Meets Full-Stack Software & Big Data AI</a>
+              </h3>
+              <p data-i18n="blogHome.p2.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                How combining formal software studies, analytical engineering training, and production web work shaped my path to Montpellier Business School.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span data-i18n="blogHome.p2.foot" class="text-xs font-medium text-slate-400">Career & MSc</span>
+              <a href="./biomedical-to-ai.html" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                <span data-i18n="common.readMore">Read article</span> <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-brand-500/50 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                <span data-i18n="blogHome.p1.cat" class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold border border-brand-200/50 dark:border-brand-800">Data Engineering</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> <span data-i18n="blogHome.p1.time">5 min</span></span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                <a href="./supplierpulse-pipeline.html" data-i18n="blogHome.p1.title">Building SupplierPulse: Designing a Bronze-to-Gold Data Pipeline with PySpark</a>
+              </h3>
+              <p data-i18n="blogHome.p1.desc" class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                Why I started generating synthetic supplier data with deliberate quality bugs—missing values, duplicates, and orphan keys—to practice resilient pipelines.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span data-i18n="blogHome.p1.foot" class="text-xs font-medium text-slate-400">PySpark & Databricks</span>
+              <a href="./supplierpulse-pipeline.html" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                <span data-i18n="common.readMore">Read article</span> <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" class="py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-3xl bg-brand-50 dark:bg-brand-950/90 text-brand-600 dark:text-brand-400 mb-6 shadow-sm border border-brand-200 dark:border-brand-800">
+          <i data-lucide="mail" class="w-7 h-7"></i>
+        </div>
+
+        <p data-i18n="contact.eyebrow" class="text-xs uppercase font-bold tracking-widest text-brand-600 dark:text-brand-400 mb-2">Get in Touch</p>
+        <h2 data-i18n="contact.title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Let's build something reliable together
+        </h2>
+        <p data-i18n="contact.subtitle" class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+          Currently looking for a Software Engineer internship in France or internationally. Feel free to reach out by email, phone, or LinkedIn.
+        </p>
+
+        <!-- Email & Phone Widgets -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-mono text-slate-700 dark:text-slate-200 shadow-sm w-full sm:w-auto">
+            <span class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span id="contact-email">dafne1543@gmail.com</span>
+            </span>
+            <button id="copy-email-btn" title="Copy email" class="ml-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-brand-600 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-mono text-slate-700 dark:text-slate-200 shadow-sm w-full sm:w-auto">
+            <span class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span id="contact-phone">0744822255</span>
+            </span>
+            <button id="copy-phone-btn" title="Copy phone" class="ml-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-brand-600 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="mt-10 flex items-center justify-center gap-4">
+          <a href="https://www.linkedin.com/in/dafne-tapia-ponce-de-le%C3%B3n-891474273/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-brand-600 hover:border-brand-500 transition-all shadow-sm text-sm font-semibold">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/DafneTapia" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-brand-600 hover:border-brand-500 transition-all shadow-sm text-sm font-semibold">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <p>© <span id="current-year">2026</span> Dafne Tapia. <span data-i18n="common.footerRights">All rights reserved.</span></p>
+      <p data-i18n="common.footerMade" class="flex items-center gap-1.5">
+        Montpellier, France • Built with clean code & curiosity
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./assets/js/translations.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Country Banking Appraisal Workflows with PHP & Vue.js | Dafne Tapia</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#0f172a' } }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body data-title-key="meta.post3Title" class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen antialiased flex flex-col">
+
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="./blog.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span data-i18n="common.backBlog">Back to articles</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-xs font-bold">
+          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-lg transition-all">EN</button>
+          <button type="button" data-lang-btn="fr" class="px-2.5 py-1 rounded-lg transition-all">FR</button>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="./index.html" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all" title="Home">
+          <i data-lucide="home" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-12 md:py-20">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6">
+      <header class="mb-10 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="post3.badge">Web Engineering • PHP & Vue.js</span>
+        </div>
+
+        <h1 data-i18n="post3.title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.18]">
+          Handling Multi-Country Banking Rules in Full-Stack Web Apps
+        </h1>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <img src="./assets/img/profile.jpg" alt="Dafne Tapia" class="w-7 h-7 rounded-full object-cover object-top border border-brand-200">
+            <span class="font-semibold text-slate-800 dark:text-slate-200">Dafne Tapia</span>
+          </div>
+          <span>•</span>
+          <span data-i18n="post3.metaDate">September 2026</span>
+          <span>•</span>
+          <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <span data-i18n="post3.metaTime">5 min read</span></span>
+        </div>
+      </header>
+
+      <div class="mb-12 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 aspect-video relative bg-slate-900">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Banking Web Workflows" class="w-full h-full object-cover opacity-85">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-6">
+          <p data-i18n="post3.caption" class="text-xs text-slate-200 font-mono">Translating country-specific banking rules into maintainable full-stack modules</p>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+        <p data-i18n="post3.lead" class="text-xl sm:text-2xl text-slate-900 dark:text-white font-medium leading-relaxed">
+          Supporting a real-estate appraisal platform used by banks across Mexico, Portugal, and Spain teaches you very quickly why clean architecture and clear business-rule separation matter.
+        </p>
+
+        <p data-i18n-html="post3.p1">
+          At <strong>Blackcore</strong> (2025–2026), our PHP, CodeIgniter, Vue.js, and MySQL application served financial institutions with distinct regulatory and operational workflows—including BBVA and Santander in Mexico, Abanca in Portugal, and Caixa in Spain.
+        </p>
+
+        <div class="my-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+            <span data-i18n="post3.boxTitle">Key Engineering Takeaways</span>
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-brand-600 mt-1.5 shrink-0"></span>
+              <div data-i18n-html="post3.li1"><strong>Translate rules cleanly:</strong> Keep bank-specific validation and workflow rules modular rather than scattering conditionals across controllers and views.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
+              <div data-i18n-html="post3.li2"><strong>Full lifecycle ownership:</strong> Troubleshooting production bugs, shipping new modules, and refactoring incrementally keep systems healthy without halting delivery.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-slate-500 mt-1.5 shrink-0"></span>
+              <div data-i18n-html="post3.li3"><strong>Test across boundaries:</strong> API verification with Postman and careful database checks prevent regressions when modifying shared multi-tenant logic.</div>
+            </li>
+          </ul>
+        </div>
+
+        <p data-i18n="post3.p2">
+          Those habits—careful debugging, attention to detail, and turning nuanced client rules into reliable code—are what I bring to every new software engineering team I join.
+        </p>
+      </div>
+
+      <div class="mt-16 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+        <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border-2 border-brand-500/40">
+          <img src="./assets/img/profile.jpg" alt="Dafne Tapia" class="w-full h-full object-cover object-top">
+        </div>
+        <div class="text-center sm:text-left">
+          <h4 class="font-bold text-lg text-slate-900 dark:text-white">Dafne Tapia</h4>
+          <p data-i18n="hero.cardRole" class="text-sm text-brand-600 dark:text-brand-400 font-medium">Data Scientist & Software Dev</p>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Montpellier, France • dafne1543@gmail.com</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <p>© <span id="current-year">2026</span> Dafne Tapia. <span data-i18n="common.footerRights">All rights reserved.</span></p>
+      <p data-i18n="common.footerMade">Montpellier, France • Built with clean code & curiosity</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/translations.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
