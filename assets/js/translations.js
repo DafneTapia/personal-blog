@@ -27,9 +27,9 @@ window.SITE_TRANSLATIONS = {
     "common.footerRights": "All rights reserved.",
 
     // Hero
-    "hero.badge": "Open to Software / Data Engineering Internships (Apr 2027) • Montpellier, France",
+    "hero.badge": "Open to Software / Data Engineering Internships (May 2027) • Montpellier, France",
     "hero.title": 'Building reliable software & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-sky-500 dark:from-brand-400 dark:via-sky-300 dark:to-cyan-300">data-driven systems.</span>',
-    "hero.subtitle": "MSc student in <strong>Big Data & Artificial Intelligence</strong> at Montpellier Business School, <strong>seeking an internship starting April 2027</strong>. Hands-on production experience in <strong>PHP, Vue.js, MySQL, and Python</strong>, combining software engineering rigor with analytical training to turn business requirements into scalable solutions.",    "hero.ctaProjects": "View my projects",
+    "hero.subtitle": "MSc student in <strong>Big Data & Artificial Intelligence</strong> at Montpellier Business School, <strong>seeking an internship starting May 2027</strong>. Hands-on production experience in <strong>PHP, Vue.js, MySQL, and Python</strong>, combining software engineering rigor with analytical training to turn business requirements into scalable solutions.",    "hero.ctaProjects": "View my projects",
     "hero.ctaExperience": "Experience & CV",
     "hero.stat1Value": "2+ yrs",
     "hero.stat1Label": "Full-Stack Experience",
@@ -38,14 +38,14 @@ window.SITE_TRANSLATIONS = {
     "hero.stat3Value": "3 Langs",
     "hero.stat3Label": "ES • EN (C1) • FR (B1)",
     "hero.cardRole": "Data Scientist & Software Dev",
-    "hero.cardStatus": "Available April 2027",
+    "hero.cardStatus": "Available May 2027",
 
     // About
     "about.eyebrow": "About Me",
     "about.title": "Full-Stack Software Engineer building reliable web & data solutions",
     "about.p1": "I am a <strong>Software Developer & Data Scientist</strong> with over two years of production experience building full-stack web applications. At <strong>Blackcore</strong> (2025–2026), I worked on a multi-country real-estate appraisal platform serving global banks including <strong>BBVA, Santander, Abanca, and Caixa</strong>, and previously at <strong>Tres Factorial</strong> (2023–2024) I built custom, accessible applications with <strong>Laravel, Vue.js, Ionic, and MySQL</strong>.",
     "about.p2": "My technical background combines formal <strong>Software Development</strong> studies at <strong>UVEG</strong> (GPA: 9.2) and the <strong>Tecnolochicas</strong> tech program with a strong analytical foundation from my <strong>Biomedical Engineering</strong> degree at <strong>La Salle Bajío University</strong> (GPA: 9.3)—giving me a structured approach to logic, systems thinking, and problem-solving.",
-    "about.p3": "Currently based in <strong>Montpellier, France</strong> pursuing my <strong>MSc in Big Data & Artificial Intelligence</strong> at Montpellier Business School (2026–2027), I am expanding my stack with <strong>Python, PySpark, Spark SQL, and Databricks</strong>—and seeking a <strong>Software or Data Engineering internship starting April 2027</strong> where I can contribute to high-traffic products and learn from experienced engineers.",
+    "about.p3": "Currently based in <strong>Montpellier, France</strong> pursuing my <strong>MSc in Big Data & Artificial Intelligence</strong> at Montpellier Business School (2026–2027), I am expanding my stack with <strong>Python, PySpark, Spark SQL, and Databricks</strong>—and seeking a <strong>Software or Data Engineering internship starting May 2027</strong> where I can contribute to high-traffic products and learn from experienced engineers.",
     "about.location": "Montpellier, France (Originally from Mexico)",
     "about.linkMilestones": "Explore skills & milestones",
     "about.boxTitle": "Engineering Mindset",
@@ -53,7 +53,7 @@ window.SITE_TRANSLATIONS = {
     "about.labelMsc": "Current MSc",
     "about.valueMsc": "Big Data & AI • MBS (2026–2027)",
     "about.labelGoal": "Looking For",
-    "about.valueGoal": "Software / Data Eng. Internship (Apr 2027)",
+    "about.valueGoal": "Software / Data Eng. Internship (May 2027)",
 
     // Skills & Milestones Bento
     "bento.eyebrow": "Skills & Milestones",
@@ -180,7 +180,7 @@ window.SITE_TRANSLATIONS = {
     // Contact
     "contact.eyebrow": "Get in Touch",
     "contact.title": "Let's build something reliable together",
-    "contact.subtitle": "Currently looking for a Software or Data Engineering internship starting April 2027 in France or internationally. Feel free to reach out by email, phone, or LinkedIn.",
+    "contact.subtitle": "Currently looking for a Software or Data Engineering internship starting May 2027 in France or internationally. Feel free to reach out by email, phone, or LinkedIn.",
     "contact.sendEmail": "Send me an email",
     "contact.callMe": "Call / WhatsApp",
 
@@ -268,9 +268,9 @@ window.SITE_TRANSLATIONS = {
     "common.footerRights": "Tous droits réservés.",
 
     // Hero
-    "hero.badge": "À la recherche d'un stage Software / Data Engineering (Avril 2027) • Montpellier, France",
+    "hero.badge": "À la recherche d'un stage Software / Data Engineering (Mai 2027) • Montpellier, France",
     "hero.title": 'Concevoir des logiciels fiables & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-sky-500 dark:from-brand-400 dark:via-sky-300 dark:to-cyan-300">des systèmes data.</span>',
-    "hero.subtitle": "Étudiante en <strong>MSc Big Data & Intelligence Artificielle</strong> à Montpellier Business School, <strong>à la recherche d'un stage à partir d'avril 2027</strong>. Forte d'une expérience en production sur <strong>PHP, Vue.js, MySQL et Python</strong>, j'allie rigueur logicielle et esprit analytique pour transformer les besoins métier en solutions évolutives.",    "hero.ctaProjects": "Voir mes projets",
+    "hero.subtitle": "Étudiante en <strong>MSc Big Data & Intelligence Artificielle</strong> à Montpellier Business School, <strong>à la recherche d'un stage à partir d'mai 2027</strong>. Forte d'une expérience en production sur <strong>PHP, Vue.js, MySQL et Python</strong>, j'allie rigueur logicielle et esprit analytique pour transformer les besoins métier en solutions évolutives.",    "hero.ctaProjects": "Voir mes projets",
     "hero.ctaExperience": "Parcours & CV",
     "hero.stat1Value": "2+ ans",
     "hero.stat1Label": "Expérience Full-Stack",
@@ -279,14 +279,14 @@ window.SITE_TRANSLATIONS = {
     "hero.stat3Value": "3 Langues",
     "hero.stat3Label": "ES • EN (C1) • FR (B1)",
     "hero.cardRole": "Data Scientist & Dév. Logiciel",
-    "hero.cardStatus": "Disponible avril 2027",
+    "hero.cardStatus": "Disponible mai 2027",
 
     // About
     "about.eyebrow": "À propos",
     "about.title": "Développeuse Full-Stack concevant des solutions web & data fiables",
     "about.p1": "Je suis <strong>Développeuse Logiciel & Data Scientist</strong> avec plus de deux ans d'expérience en production sur des applications web full-stack. Chez <strong>Blackcore</strong> (2025–2026), j'ai contribué à une plateforme multi-pays d'estimation immobilière pour des banques internationales (<strong>BBVA, Santander, Abanca, Caixa</strong>), après avoir conçu des applications sur mesure chez <strong>Tres Factorial</strong> (2023–2024) avec <strong>Laravel, Vue.js, Ionic et MySQL</strong>.",
     "about.p2": "Mon parcours académique associe des études en <strong>Développement Logiciel</strong> à l'<strong>UVEG</strong> (moyenne : 9,2/10) et le programme <strong>Tecnolochicas</strong> à une solide formation analytique en <strong>Génie Biomédical</strong> à l'<strong>Université La Salle Bajío</strong> (moyenne : 9,3/10) — un socle rigoureux pour l'algorithmique, la logique et la résolution de problèmes complexes.",
-    "about.p3": "Actuellement à <strong>Montpellier, France</strong> pour mon <strong>MSc Big Data & Intelligence Artificielle</strong> à Montpellier Business School (2026–2027), j'enrichis mon profil avec <strong>Python, PySpark, Spark SQL et Databricks</strong> et je recherche un <strong>stage en Software ou Data Engineering à partir d'avril 2027</strong> pour contribuer à des produits à fort trafic.",
+    "about.p3": "Actuellement à <strong>Montpellier, France</strong> pour mon <strong>MSc Big Data & Intelligence Artificielle</strong> à Montpellier Business School (2026–2027), j'enrichis mon profil avec <strong>Python, PySpark, Spark SQL et Databricks</strong> et je recherche un <strong>stage en Software ou Data Engineering à partir d'mai 2027</strong> pour contribuer à des produits à fort trafic.",
     "about.location": "Montpellier, France (Originaire du Mexique)",
     "about.linkMilestones": "Voir compétences & atouts",
     "about.boxTitle": "Approche d'Ingénierie",
@@ -294,7 +294,7 @@ window.SITE_TRANSLATIONS = {
     "about.labelMsc": "Master en cours",
     "about.valueMsc": "Big Data & IA • MBS (2026–2027)",
     "about.labelGoal": "Objectif",
-    "about.valueGoal": "Stage Software / Data Eng. (Avril 2027)",
+    "about.valueGoal": "Stage Software / Data Eng. (Mai 2027)",
 
     // Skills & Milestones Bento
     "bento.eyebrow": "Compétences & Atouts",
@@ -421,7 +421,7 @@ window.SITE_TRANSLATIONS = {
     // Contact
     "contact.eyebrow": "Me Contacter",
     "contact.title": "Construisons ensemble des logiciels fiables",
-    "contact.subtitle": "Actuellement à la recherche d'un stage en Software ou Data Engineering à partir d'avril 2027 en France ou à l'international. N'hésitez pas à me contacter par e-mail, téléphone ou LinkedIn.",
+    "contact.subtitle": "Actuellement à la recherche d'un stage en Software ou Data Engineering à partir d'mai 2027 en France ou à l'international. N'hésitez pas à me contacter par e-mail, téléphone ou LinkedIn.",
     "contact.sendEmail": "Envoyer un e-mail",
     "contact.callMe": "Appeler",
 
